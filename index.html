@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavaklıdere Runners</title>
+<style>
+/* layout idea: Lièvre-style — one full-bleed picture with the wordmark, then edge-to-edge grids and small Helvetica */
+:root{
+  --paper:#FFFFFF;
+  --ink:#000000;
+  --grey:#F3F3F3;
+  --line:#E6E6E6;
+  --muted:#7A7A7A;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+html.dark{--paper:#000000;--ink:#FFFFFF;--grey:#141414;--line:#2A2A2A;--muted:#8A8A8A;color-scheme:dark}
+body,.top.solid,.menu,.ph,.tag,.buy{transition:background-color .45s ease,color .45s ease}
+.tg{display:block;width:14px;height:14px;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+html.dark .tg{transform:rotate(180deg)}
+#theme:hover{text-decoration:none}
+#theme{display:flex;align-items:center}
+html.dark .menu .icon{fill:#FFFFFF}
+@media (prefers-reduced-motion:reduce){.tg,body,.top.solid,.menu,.ph,.tag,.buy{transition:none}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:13px;line-height:1.4;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover,a.on{text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+p{margin:0}
+h2{font-size:13px;font-weight:400;margin:0}
+
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 24px}
+.top .home{visibility:hidden}
+.top.solid{background:var(--paper)}
+.top.solid .home{visibility:visible}
+.top .right{display:flex;gap:22px}
+.menu{position:fixed;inset:0;z-index:20;background:var(--paper);padding:18px 24px;display:none}
+.menu.open{display:block}
+.menu .row{display:flex;justify-content:space-between;align-items:center}
+.menu ul{list-style:none;margin:80px 0 0;padding:0;display:grid;gap:6px;font-size:22px}
+
+.ph{background:var(--grey);position:relative;display:grid;place-items:center;color:var(--muted)}
+.hero{height:100svh;min-height:520px;background:#111;overflow:clip}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero img{object-fit:cover;object-position:50% 50%;filter:brightness(.85)}
+.hero{--lw:min(44vw,460px)}
+@keyframes logoIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .full{animation:logoIn 1.2s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.hero .full{animation:none}}
+.logo-track{position:absolute;inset:0;padding:calc(50svh - var(--lw)*.413) 0 32px;pointer-events:none;z-index:2}
+.hero .full{display:block;position:sticky;top:calc(50svh - var(--lw)*.413);width:var(--lw);height:auto;margin:0 auto;fill:#fff}
+.top.over{color:#fff}
+.icon{display:block;height:30px;width:auto;fill:var(--ink);transition:fill .3s}
+.home:hover,.mlogo:hover{text-decoration:none}
+body.v-shop .top .icon{fill:#F3639B}
+.menu .icon{fill:#222B45}
+img{display:block}
+.tiles .ph img,.ig img{width:100%;height:100%;object-fit:cover}
+.ig{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px}
+.ig a{display:block;aspect-ratio:1}
+.ig a:hover img{opacity:.85}
+.ighead{display:flex;justify-content:space-between;padding:0 24px}
+
+.block{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:96px 24px 0}
+.block > h2{grid-column:1 / span 3}
+.block > .c{grid-column:5 / span 6}
+.statement{font-size:clamp(20px,2.2vw,28px);line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+.muted{color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;font-weight:400;padding:10px 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+.c p + p{margin-top:12px}
+
+details{border-bottom:1px solid var(--line);padding:10px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--muted)}
+
+.tiles{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.tiles .ph{aspect-ratio:4/5}
+.tiles.wide{grid-template-columns:1fr}
+.tiles.wide .ph{aspect-ratio:3/2;max-height:90svh;width:100%}
+.tiles li{border-right:1px solid var(--paper)}
+.cap{padding:10px 12px 28px}
+.cap .muted{display:block}
+
+.filters{display:flex;justify-content:space-between;padding:72px 24px 16px}
+.filters .l,.filters .r{display:flex;gap:22px}
+.filters button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:3px}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph{aspect-ratio:4/5}
+.tag{background:var(--paper);padding:2px 6px}
+.card a{display:block}
+.card a:hover{text-decoration:none}
+.card a:hover .meta span:first-child{text-decoration:underline;text-underline-offset:3px}
+.soon{color:var(--muted)}
+.pdp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:60px 0 0}
+.pdp .gal{grid-column:1 / span 7;display:grid;gap:1px}
+.pdp .gal .ph{aspect-ratio:4/5}
+.pdp .gal img{width:100%;height:100%;object-fit:cover}
+.pdp .info{grid-column:9 / span 4;padding-right:24px;position:sticky;top:80px;align-self:start}
+.pdp h1{font-size:13px;font-weight:400;margin:24px 0 0}
+.meta2{display:flex;justify-content:space-between;color:var(--muted);margin-top:2px}
+.sizes{display:flex;gap:8px;margin-top:28px}
+.sizes button{border:1px solid var(--line);padding:8px 0;flex:1}
+.sizes button[aria-pressed="true"]{border-color:var(--ink)}
+.sizes button:hover{text-decoration:none;border-color:var(--ink)}
+.buy{display:block;width:100%;margin-top:12px;padding:12px;background:var(--ink);color:var(--paper)}
+.buy:hover{text-decoration:none;opacity:.85}
+.buy:disabled{background:var(--grey);color:var(--muted);cursor:default;opacity:1}
+.note{margin-top:8px}
+.desc{margin-top:28px}
+.det{list-style:none;padding:0;margin:16px 0 0;color:var(--muted)}
+.det li{padding:8px 0;border-top:1px solid var(--line)}
+.notify{display:block;text-align:center;margin-top:8px;padding:12px;border:1px solid var(--ink)}
+.notify:hover{text-decoration:none;background:var(--ink);color:var(--paper)}
+.acc{margin-top:28px}
+.acc details p{color:var(--ink)}
+.st{margin-top:8px}
+.st th,.st td{padding:6px 0}
+.ini{font-size:48px;color:#bbb}
+.subh{display:flex;gap:16px;padding:48px 24px 0}
+.subh + .tiles{margin-top:12px}
+.tiles.nocap li{padding-bottom:0}
+.journal details{padding:14px 0}
+.journal summary{font-size:clamp(18px,1.8vw,22px)}
+.journal p.lead{color:var(--ink);margin:12px 0}
+.journal table{margin-top:8px}
+.counter{padding:96px 24px 24px;margin-top:48px;text-align:center}
+.cnum{font-size:clamp(64px,9vw,120px);font-weight:700;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
+.ctop{margin-bottom:12px}
+.cbot{margin-top:12px;font-size:clamp(18px,2vw,24px)}
+.tlink{display:block}
+.tlink:hover{text-decoration:none}
+.tlink:hover .cap{text-decoration:underline;text-underline-offset:3px}
+.fpage{padding:60px 0 96px}
+.fback{display:inline-block;padding:0 24px 16px}
+.fimg{aspect-ratio:3/2;max-height:85svh;width:100%}
+.fimg img{width:100%;height:100%;object-fit:cover}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:48px 24px 0}
+.fcol h3{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.02em;line-height:1;margin:0}
+.fcol .muted{margin:6px 0 20px}
+.fcol p{margin:0 0 14px;max-width:56ch}
+.fgrid.one{grid-template-columns:1fr}
+.fimg.tall{aspect-ratio:4/5;max-width:640px;margin:0 auto}
+@media (max-width:820px){.fgrid{grid-template-columns:1fr}}
+tr.more{display:none}
+.open tr.more{display:table-row}
+.showmore{margin-top:16px;text-decoration:underline;text-underline-offset:3px}
+.tag{position:absolute;left:12px;bottom:12px;color:var(--ink);font-size:12px}
+.meta{display:flex;justify-content:space-between;gap:12px;padding:10px 12px 0}
+.sub{color:var(--muted);padding:0 12px 28px}
+.card[hidden]{display:none}
+
+footer{display:flex;justify-content:space-between;gap:24px;padding:96px 24px 24px;color:var(--muted)}
+footer .l{display:flex;gap:22px}
+
+[data-view]{display:none}
+[data-view].show{display:block}
+
+@media (max-width:820px){
+  .block{grid-template-columns:1fr;padding-top:72px}
+  .block > h2,.block > .c{grid-column:1 / -1}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles.wide{grid-template-columns:1fr}
+  .hero{--lw:72vw}
+  .pdp{grid-template-columns:1fr}
+  .pdp .gal,.pdp .info{grid-column:1 / -1}
+  .pdp .info{position:static;padding:0 24px}
+  .ig{grid-template-columns:repeat(3,minmax(0,1fr))}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="top" id="top">
+  <a class="home" href="#home"><svg class="icon" viewBox="234.6 236.9 530.7 526.1" role="img" aria-label="Kavaklıdere Runners"><path d="M 699.519531 303.890625 C 704.988281 300.589844 706.855469 294.773438 706.710938 288.894531 C 706.554688 282.679688 703.699219 276.980469 698.089844 274.222656 C 694.109375 272.265625 689.660156 271.960938 685.3125 272.359375 C 676.671875 273.152344 670.5625 279.691406 670.300781 288.4375 C 670.132812 294.042969 671.605469 299.902344 676.46875 303.292969 C 683.097656 307.914062 692.4375 308.164062 699.519531 303.890625 M 614.328125 686.847656 C 617.371094 681.320312 616.417969 675.652344 613.757812 670.371094 C 610.074219 663.765625 605.941406 657.222656 600.75 651.417969 L 256.40625 267.289062 L 564.78125 677.441406 C 569.328125 683.488281 574.015625 689.144531 579.644531 694.074219 C 584.253906 698.105469 589.8125 701.5 596.238281 700.511719 C 603.988281 699.316406 610.527344 693.746094 614.328125 686.847656 M 305.355469 276.121094 L 715.6875 489.285156 C 732.300781 497.914062 745.28125 512.421875 754.058594 528.515625 C 761.566406 542.28125 765.292969 557.265625 765.285156 573.007812 L 765.25 710.527344 C 765.242188 723.390625 760.589844 735.417969 752.183594 744.640625 C 741.839844 756.605469 727.441406 763.054688 711.601562 763.054688 L 234.648438 763.054688 L 234.640625 236.945312 L 765.351562 236.980469 L 765.359375 422.625 C 765.257812 427.488281 764.640625 431.757812 762.757812 435.921875 C 759.320312 442.933594 753.570312 448.207031 746.46875 450.933594 C 739.574219 453.578125 733.265625 452.675781 726.65625 449.941406 Z M 305.355469 276.121094 "/></svg></a>
+  <div class="right"><button type="button" id="theme" aria-label="Koyu moda geç"><svg class="tg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><button type="button" id="lang" aria-label="Switch to English">EN</button><button type="button" id="open-menu" aria-expanded="false" aria-controls="menu" data-en="Menu">Menü</button><a href="#shop" data-link="shop">Shop</a></div>
+</div>
+
+<div class="menu" id="menu" role="dialog" aria-label="Menü">
+  <div class="row"><a href="#home" class="mlogo"><svg class="icon" viewBox="234.6 236.9 530.7 526.1" role="img" aria-label="Kavaklıdere Runners"><path d="M 699.519531 303.890625 C 704.988281 300.589844 706.855469 294.773438 706.710938 288.894531 C 706.554688 282.679688 703.699219 276.980469 698.089844 274.222656 C 694.109375 272.265625 689.660156 271.960938 685.3125 272.359375 C 676.671875 273.152344 670.5625 279.691406 670.300781 288.4375 C 670.132812 294.042969 671.605469 299.902344 676.46875 303.292969 C 683.097656 307.914062 692.4375 308.164062 699.519531 303.890625 M 614.328125 686.847656 C 617.371094 681.320312 616.417969 675.652344 613.757812 670.371094 C 610.074219 663.765625 605.941406 657.222656 600.75 651.417969 L 256.40625 267.289062 L 564.78125 677.441406 C 569.328125 683.488281 574.015625 689.144531 579.644531 694.074219 C 584.253906 698.105469 589.8125 701.5 596.238281 700.511719 C 603.988281 699.316406 610.527344 693.746094 614.328125 686.847656 M 305.355469 276.121094 L 715.6875 489.285156 C 732.300781 497.914062 745.28125 512.421875 754.058594 528.515625 C 761.566406 542.28125 765.292969 557.265625 765.285156 573.007812 L 765.25 710.527344 C 765.242188 723.390625 760.589844 735.417969 752.183594 744.640625 C 741.839844 756.605469 727.441406 763.054688 711.601562 763.054688 L 234.648438 763.054688 L 234.640625 236.945312 L 765.351562 236.980469 L 765.359375 422.625 C 765.257812 427.488281 764.640625 431.757812 762.757812 435.921875 C 759.320312 442.933594 753.570312 448.207031 746.46875 450.933594 C 739.574219 453.578125 733.265625 452.675781 726.65625 449.941406 Z M 305.355469 276.121094 "/></svg></a><button type="button" id="close-menu" data-en="Close">Kapat</button></div>
+  <ul>
+    <li><a href="#kosular" data-en="Runs">Koşular</a></li>
+    <li><a href="#hakkimizda" data-en="Who We Are">Biz Kimiz</a></li>
+    <li><a href="#ekip" data-en="Team">Ekip</a></li>
+    <li><a href="#yarislar" data-en="Races">Yarışlar</a></li>
+    <li><a href="#ev-sahipleri" data-en="Our Hosts">Ev Sahiplerimiz</a></li>
+    <li><a href="#collab">Collab</a></li>
+    <li><a href="#endurance">KR Endurance</a></li>
+    <li><a href="#ozet" data-en="Monthly Recap">Aylık Özet</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+    <li><a href="#sss" data-en="FAQ">SSS</a></li>
+    <li><a href="#katil" data-en="Join Us">Bize Katıl</a></li>
+    <li><a href="#shop">Shop</a></li>
+  </ul>
+</div>
+
+<main>
+<div data-view="home">
+  <div class="ph hero" id="home"><picture><source media="(max-width:820px)" srcset="img/hero-m.jpg"><img src="img/hero.jpg" alt="Mirket koşusunda sonbahar ağaçlarının altında yaya geçidinden geçen Kavaklıdere Runners üyeleri"></picture><div class="logo-track"><svg class="full" viewBox="112.6 179.8 774.8 640.4" role="img" aria-label="Kavaklıdere Runners"><path d="M 290.273438 747.199219 L 269.46875 747.199219 L 264.589844 770.210938 L 284.867188 770.210938 C 288.894531 770.210938 292.015625 769.746094 294.222656 768.816406 C 298.136719 767.1875 300.613281 763.972656 301.660156 759.171875 C 302.746094 753.980469 301.757812 750.492188 298.695312 748.710938 C 296.953125 747.703125 294.144531 747.199219 290.273438 747.199219 M 288.527344 813.382812 C 288.566406 810.980469 288.839844 808.519531 289.34375 806.003906 L 290.910156 798.042969 C 291.996094 792.582031 291.773438 788.9375 290.242188 787.121094 C 288.710938 785.296875 285.3125 784.386719 280.042969 784.386719 L 261.566406 784.386719 L 254.480469 817.972656 L 236.988281 817.972656 L 255.175781 732.324219 L 297.1875 732.324219 C 303.152344 732.441406 307.605469 733.179688 310.550781 734.535156 C 313.492188 735.890625 315.816406 737.882812 317.523438 740.515625 C 318.917969 742.6875 319.875 745.089844 320.398438 747.722656 C 320.921875 750.355469 320.835938 753.359375 320.136719 756.730469 C 319.246094 760.796875 317.359375 764.796875 314.472656 768.726562 C 311.585938 772.660156 307.605469 775.4375 302.53125 777.066406 C 306.132812 778.65625 308.449219 780.910156 309.476562 783.835938 C 310.5 786.761719 310.375 791.222656 309.097656 797.226562 L 307.875 802.980469 C 307.0625 806.894531 306.65625 809.546875 306.65625 810.941406 C 306.65625 813.152344 307.394531 814.777344 308.867188 815.824219 L 308.457031 817.972656 L 288.761719 817.972656 C 288.605469 816.074219 288.527344 814.546875 288.527344 813.382812 "/><path d="M 399.683594 732.324219 L 388.472656 784.96875 C 386.535156 794.074219 383.609375 801.160156 379.695312 806.234375 C 372.453125 815.53125 361.414062 820.179688 346.578125 820.179688 C 331.738281 820.179688 322.65625 815.53125 319.324219 806.234375 C 317.582031 801.160156 317.679688 794.074219 319.617188 784.96875 L 330.832031 732.324219 L 349.015625 732.324219 L 337.804688 784.96875 C 336.5625 790.855469 336.351562 795.15625 337.164062 797.867188 C 338.324219 802.671875 342.546875 805.074219 349.832031 805.074219 C 357.074219 805.074219 362.285156 802.671875 365.460938 797.867188 C 367.4375 795.15625 369.042969 790.855469 370.285156 784.96875 L 381.496094 732.324219 Z M 399.683594 732.324219 "/><path d="M 440.070312 817.972656 L 417.988281 757.136719 L 405.089844 817.972656 L 388.414062 817.972656 L 406.601562 732.324219 L 425.367188 732.324219 L 446.75 792.117188 L 459.476562 732.324219 L 476.152344 732.324219 L 457.964844 817.972656 Z M 440.070312 817.972656 "/><path d="M 516.128906 817.972656 L 494.050781 757.136719 L 481.152344 817.972656 L 464.476562 817.972656 L 482.660156 732.324219 L 501.429688 732.324219 L 522.8125 792.117188 L 535.539062 732.324219 L 552.214844 732.324219 L 534.027344 817.972656 Z M 516.128906 817.972656 "/><path d="M 609.507812 802.574219 L 606.253906 817.972656 L 541.347656 817.972656 L 559.535156 732.324219 L 622.347656 732.324219 L 619.09375 747.492188 L 573.773438 747.492188 L 569.9375 765.679688 L 611.539062 765.679688 L 608.34375 780.554688 L 566.742188 780.554688 L 562.09375 802.574219 Z M 609.507812 802.574219 "/><path d="M 664.011719 747.199219 L 643.210938 747.199219 L 638.328125 770.210938 L 658.605469 770.210938 C 662.636719 770.210938 665.753906 769.746094 667.960938 768.816406 C 671.875 767.1875 674.355469 763.972656 675.398438 759.171875 C 676.484375 753.980469 675.496094 750.492188 672.4375 748.710938 C 670.691406 747.703125 667.882812 747.199219 664.011719 747.199219 M 662.269531 813.382812 C 662.304688 810.980469 662.578125 808.519531 663.082031 806.003906 L 664.648438 798.042969 C 665.734375 792.582031 665.511719 788.9375 663.980469 787.121094 C 662.453125 785.296875 659.050781 784.386719 653.785156 784.386719 L 635.308594 784.386719 L 628.21875 817.972656 L 610.726562 817.972656 L 628.914062 732.324219 L 670.925781 732.324219 C 676.890625 732.441406 681.34375 733.179688 684.289062 734.535156 C 687.234375 735.890625 689.558594 737.882812 691.261719 740.515625 C 692.65625 742.6875 693.613281 745.089844 694.140625 747.722656 C 694.660156 750.355469 694.574219 753.359375 693.878906 756.730469 C 692.984375 760.796875 691.097656 764.796875 688.210938 768.726562 C 685.324219 772.660156 681.34375 775.4375 676.269531 777.066406 C 679.875 778.65625 682.1875 780.910156 683.214844 783.835938 C 684.238281 786.761719 684.113281 791.222656 682.835938 797.226562 L 681.617188 802.980469 C 680.804688 806.894531 680.398438 809.546875 680.398438 810.941406 C 680.398438 813.152344 681.132812 814.777344 682.605469 815.824219 L 682.199219 817.972656 L 662.5 817.972656 C 662.34375 816.074219 662.269531 814.546875 662.269531 813.382812 "/><path d="M 726.53125 765.679688 L 740.535156 769.222656 C 746.65625 770.773438 751.089844 772.84375 753.84375 775.441406 C 758.101562 779.46875 759.421875 785.296875 757.792969 792.929688 C 756.128906 800.753906 751.75 807.253906 744.660156 812.425781 C 737.574219 817.59375 728.566406 820.179688 717.644531 820.179688 C 706.488281 820.179688 698.253906 817.632812 692.949219 812.539062 C 687.640625 807.445312 685.9375 800.445312 687.835938 791.535156 L 704.917969 791.535156 C 704.644531 795.449219 705.09375 798.371094 706.253906 800.308594 C 708.421875 803.835938 713.03125 805.597656 720.082031 805.597656 C 724.304688 805.597656 727.832031 805.132812 730.660156 804.199219 C 736.042969 802.421875 739.238281 799.109375 740.246094 794.265625 C 740.863281 791.4375 740.089844 789.25 737.921875 787.699219 C 735.789062 786.191406 732.1875 784.851562 727.113281 783.691406 L 718.457031 781.65625 C 709.972656 779.644531 704.277344 777.453125 701.375 775.089844 C 696.453125 771.140625 694.882812 764.960938 696.667969 756.554688 C 698.292969 748.886719 702.4375 742.515625 709.101562 737.4375 C 715.761719 732.363281 724.5 729.824219 735.308594 729.824219 C 744.332031 729.824219 751.519531 732.21875 756.863281 737.003906 C 762.210938 741.785156 764.070312 748.730469 762.441406 757.835938 L 745.242188 757.835938 C 746.054688 752.683594 744.605469 749.023438 740.886719 746.851562 C 738.40625 745.417969 735.09375 744.699219 730.949219 744.699219 C 726.339844 744.699219 722.457031 745.632812 719.300781 747.492188 C 716.140625 749.351562 714.214844 751.945312 713.515625 755.277344 C 712.859375 758.335938 713.730469 760.621094 716.132812 762.132812 C 717.644531 763.140625 721.109375 764.324219 726.53125 765.679688 "/><path d="M 136.253906 682.867188 L 130.210938 711.511719 L 112.605469 711.511719 L 130.792969 625.863281 L 148.398438 625.863281 L 140.902344 661.136719 L 181.460938 625.863281 L 204.585938 625.863281 L 161.996094 661.136719 L 188.203125 711.511719 L 165.191406 711.511719 L 146.65625 674.09375 Z M 136.253906 682.867188 "/><path d="M 239.8125 645.445312 L 221.625 679.148438 L 243.355469 679.148438 Z M 254.28125 625.863281 L 266.425781 711.511719 L 247.015625 711.511719 L 245.214844 693.90625 L 213.664062 693.90625 L 204.019531 711.511719 L 185.308594 711.511719 L 234.058594 625.863281 Z M 254.28125 625.863281 "/><path d="M 297.347656 690.886719 L 329.945312 625.863281 L 348.539062 625.863281 L 301.125 711.511719 L 284.214844 711.511719 L 273.46875 625.863281 L 292.582031 625.863281 Z M 297.347656 690.886719 "/><path d="M 373.769531 645.445312 L 355.582031 679.148438 L 377.3125 679.148438 Z M 388.238281 625.863281 L 400.382812 711.511719 L 380.976562 711.511719 L 379.171875 693.90625 L 347.621094 693.90625 L 337.976562 711.511719 L 319.265625 711.511719 L 368.015625 625.863281 Z M 388.238281 625.863281 "/><path d="M 428.285156 682.867188 L 422.242188 711.511719 L 404.636719 711.511719 L 422.824219 625.863281 L 440.429688 625.863281 L 432.933594 661.136719 L 473.492188 625.863281 L 496.617188 625.863281 L 454.027344 661.136719 L 480.230469 711.511719 L 457.222656 711.511719 L 438.6875 674.09375 Z M 428.285156 682.867188 "/><path d="M 519.464844 625.863281 L 504.53125 696.113281 L 546.949219 696.113281 L 543.695312 711.511719 L 483.382812 711.511719 L 501.570312 625.863281 Z M 519.464844 625.863281 "/><path d="M 547.773438 711.511719 L 565.960938 625.863281 L 583.742188 625.863281 L 565.554688 711.511719 Z M 547.773438 711.511719 "/><path d="M 638.839844 667.816406 C 640.699219 659.101562 640.757812 652.410156 639.011719 647.742188 C 637.269531 643.074219 632.332031 640.738281 624.195312 640.738281 L 607.695312 640.738281 L 595.839844 696.636719 L 612.34375 696.636719 C 620.789062 696.636719 627.566406 692.472656 632.679688 684.144531 C 635.46875 679.574219 637.523438 674.128906 638.839844 667.816406 M 655.515625 638.589844 C 657.605469 642.851562 658.664062 647.460938 658.683594 652.417969 C 658.703125 657.378906 658.246094 662.101562 657.316406 666.59375 C 654.875 677.984375 650.539062 687.628906 644.300781 695.535156 C 635.855469 706.1875 625.164062 711.511719 612.226562 711.511719 L 575.328125 711.511719 L 593.515625 625.863281 L 630.414062 625.863281 C 635.679688 625.941406 639.960938 626.5625 643.253906 627.722656 C 648.832031 629.699219 652.917969 633.320312 655.515625 638.589844 "/><path d="M 723.046875 696.113281 L 719.792969 711.511719 L 654.890625 711.511719 L 673.074219 625.863281 L 735.886719 625.863281 L 732.632812 641.03125 L 687.3125 641.03125 L 683.476562 659.21875 L 725.082031 659.21875 L 721.882812 674.09375 L 680.28125 674.09375 L 675.632812 696.113281 Z M 723.046875 696.113281 "/><path d="M 780.523438 640.738281 L 759.722656 640.738281 L 754.84375 663.75 L 775.121094 663.75 C 779.148438 663.75 782.269531 663.285156 784.476562 662.355469 C 788.386719 660.726562 790.867188 657.511719 791.914062 652.710938 C 792.996094 647.519531 792.011719 644.03125 788.949219 642.25 C 787.207031 641.242188 784.398438 640.738281 780.523438 640.738281 M 778.78125 706.921875 C 778.820312 704.519531 779.089844 702.058594 779.59375 699.542969 L 781.164062 691.582031 C 782.25 686.121094 782.027344 682.476562 780.496094 680.660156 C 778.964844 678.835938 775.566406 677.925781 770.296875 677.925781 L 751.820312 677.925781 L 744.730469 711.511719 L 727.242188 711.511719 L 745.429688 625.863281 L 787.441406 625.863281 C 793.40625 625.980469 797.859375 626.71875 800.804688 628.074219 C 803.746094 629.429688 806.070312 631.421875 807.777344 634.054688 C 809.171875 636.226562 810.128906 638.628906 810.652344 641.261719 C 811.175781 643.898438 811.089844 646.898438 810.390625 650.269531 C 809.5 654.335938 807.613281 658.335938 804.726562 662.265625 C 801.839844 666.199219 797.859375 668.976562 792.785156 670.605469 C 796.386719 672.195312 798.703125 674.449219 799.730469 677.375 C 800.753906 680.300781 800.628906 684.761719 799.351562 690.765625 L 798.132812 696.519531 C 797.316406 700.433594 796.910156 703.085938 796.910156 704.480469 C 796.910156 706.691406 797.644531 708.316406 799.117188 709.363281 L 798.710938 711.511719 L 779.015625 711.511719 C 778.859375 709.613281 778.78125 708.085938 778.78125 706.921875 "/><path d="M 874.550781 696.113281 L 871.296875 711.511719 L 806.394531 711.511719 L 824.582031 625.863281 L 887.394531 625.863281 L 884.140625 641.03125 L 838.816406 641.03125 L 834.984375 659.21875 L 876.585938 659.21875 L 873.390625 674.09375 L 831.785156 674.09375 L 827.136719 696.113281 Z M 874.550781 696.113281 "/><path d="M 655.296875 231.925781 C 659.554688 229.359375 661.007812 224.832031 660.894531 220.253906 C 660.773438 215.414062 658.550781 210.980469 654.1875 208.835938 C 651.085938 207.308594 647.625 207.074219 644.242188 207.382812 C 637.515625 208 632.757812 213.089844 632.554688 219.898438 C 632.425781 224.261719 633.570312 228.820312 637.355469 231.460938 C 642.515625 235.058594 649.785156 235.253906 655.296875 231.925781 M 588.988281 530.003906 C 591.359375 525.703125 590.613281 521.292969 588.542969 517.179688 C 585.679688 512.039062 582.460938 506.949219 578.417969 502.429688 L 310.710938 203.195312 L 310.398438 203.4375 L 550.421875 522.683594 C 553.960938 527.394531 557.609375 531.792969 561.992188 535.628906 C 565.582031 538.769531 569.90625 541.410156 574.910156 540.640625 C 580.941406 539.710938 586.03125 535.375 588.988281 530.003906 M 348.496094 210.3125 L 667.882812 376.230469 C 680.816406 382.945312 690.917969 394.238281 697.75 406.765625 C 703.59375 417.480469 706.492188 429.144531 706.488281 441.394531 L 706.460938 548.4375 C 706.457031 558.449219 702.835938 567.8125 696.289062 574.992188 C 688.238281 584.304688 677.035156 589.320312 664.703125 589.320312 L 293.460938 589.320312 L 293.457031 179.820312 L 706.542969 179.84375 L 706.546875 324.34375 C 706.46875 328.128906 705.988281 331.453125 704.523438 334.695312 C 701.84375 340.152344 697.371094 344.257812 691.839844 346.378906 C 686.476562 348.4375 681.566406 347.734375 676.421875 345.605469 L 351.242188 211.0625 C 350.203125 210.632812 349.90625 210.242188 348.496094 210.3125 "/></svg></div></div>
+
+  <section class="block" id="kosular">
+    <h2 data-en="Runs">Koşular</h2>
+    <div class="c">
+      <table>
+        <thead><tr><th data-en="Day">Gün</th><th data-en="Time">Saat</th><th data-en="Place">Yer</th><th data-en="Route">Rota</th><th>Pace</th></tr></thead>
+        <tbody>
+          <tr><td data-en="Thursday">Perşembe</td><td>19:00</td><td data-en="Anıttepe, track">Anıttepe, pist</td><td>Interval</td><td>5:30 · 6:30</td></tr>
+          <tr><td data-en="Sunday">Pazar</td><td>09:00</td><td data-en="Neighbourhood, streets">Mahalle, sokak</td><td>6K · 10K</td><td>5:30 · 6:30</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:12px" data-en="Winter hours. Special runs are announced in the Strava group.">Kış saatleri. Özel koşular Strava grubunda duyurulur.</p>
+    </div>
+  </section>
+
+  <section class="counter" aria-label="Koşu sayısı">
+    <div class="ctop muted" data-en="since 4 January 2026">4 Ocak 2026’dan bu yana</div>
+    <div class="cnum" data-count="51">51</div>
+    <div class="cbot" data-en="Run">Koşu</div>
+  </section>
+
+  <section class="block" id="hakkimizda">
+    <h2 data-en="Who We Are">Biz Kimiz</h2>
+    <div class="c">
+      <p class="statement" data-en="Kavaklıdere Runners is a running community in the heart of Ankara, rooted in neighbourhood culture. Our aim is to run together on the avenues we know and the streets we live on, and to bring running culture to the street.">Kavaklıdere Runners, Ankara’nın kalbinde, mahalle kültüründen beslenen bir koşu topluluğudur. Amacımız; bildiğimiz caddelerde, yaşadığımız sokaklarda birlikte koşmak ve koşu kültürünü sokağa taşımaktır.</p>
+      <p data-en="We meet at our neighbourhood’s cafés and run in different groups that anyone can join, whether experienced or just starting out. After the run we meet again at the café where we started, rest, and talk about running.">Mahallemizin kafelerinde buluşur, koşu tecrübesi olan ya da koşuya yeni başlayan herkesin katılabileceği farklı gruplar halinde koşarız. Koşu sonrasında başladığımız kafede tekrar buluşur, dinlenir ve koşu üzerine sohbet ederiz.</p>
+      <p data-en="We want to make running, one of the most accessible sports, more widespread in Kavaklıdere and to meet people who want to make running part of their lives.">En ulaşılabilir spor dallarından biri olan koşuyu Kavaklıdere’de yaygınlaştırmayı ve koşuyu hayatının bir parçası haline getirmek isteyen insanlarla tanışmayı hedefliyoruz.</p>
+      <p data-en="Together, we are working towards becoming a running community that represents Kavaklıdere at its best in road races and is recognised nationally and internationally.">Yol maratonlarında Kavaklıdere’yi en iyi şekilde temsil eden, ulusal ve uluslararası alanda tanınan bir koşu topluluğu olma yolunda birlikte ilerliyoruz.</p>
+    </div>
+  </section>
+
+  <section class="block" id="ekip">
+    <h2 data-en="Team">Ekip</h2>
+    <div class="c"><p class="statement" data-en="The people who started the club and keep the runs going.">Kulübü kuranlar ve koşuları taşıyanlar.</p></div>
+  </section>
+  <ul class="tiles" style="--cols:3">
+      <li><a href="#kurucular" class="tlink"><div class="ph"><img src="img/t1.jpg" alt="Kurucular Mehmet ve Arzu koşu sonrası kafede" loading="lazy"></div><div class="cap">Mehmet &amp; Arzu<span class="muted">Founder · Co-founder</span></div></a></li>
+      <li><a href="#berke" class="tlink"><div class="ph"><img src="img/t2.jpg" alt="Long pacer Berke beyaz çerçeveli güneş gözlüğüyle" loading="lazy"></div><div class="cap">Berke<span class="muted">Long pacer</span></div></a></li>
+      <li><a href="#esra" class="tlink"><div class="ph"><img src="img/t3.jpg" alt="5K pacer Esra gülümsüyor" loading="lazy"></div><div class="cap">Esra<span class="muted">5K pacer</span></div></a></li>
+  </ul>
+
+  <section class="block" id="yarislar">
+    <h2 data-en="Races">Katıldığımız Yarışlar</h2>
+    <div class="c">
+      <table>
+        <thead><tr><th data-en="Date">Tarih</th><th data-en="Race">Yarış</th><th data-en="Place">Yer</th></tr></thead>
+        <tbody>
+          <tr><td>11.2026</td><td>HYROX Barcelona</td><td data-en="Barcelona">Barselona</td></tr>
+          <tr><td>15.11.2026</td><td>OYAK</td><td>Ankara</td></tr>
+          <tr><td>08.11.2026</td><td>Cursa Bombers Barcelona</td><td data-en="Barcelona">Barselona</td></tr>
+          <tr><td>01.11.2026</td><td data-en="Istanbul Marathon">İstanbul Maratonu</td><td>İstanbul</td></tr>
+          <tr><td>31.10.2026</td><td>METU Run</td><td>ODTÜ</td></tr>
+          <tr><td>16.08.2026</td><td data-en="Eskişehir International Half Marathon">Uluslararası Eskişehir Yarı Maratonu</td><td>Eskişehir</td></tr>
+          <tr><td>08.2026</td><td>Run Fire Salt Lake Ultra Trail</td><td data-en="Salt Lake">Tuz Gölü</td></tr>
+          <tr><td>2026</td><td>Nysa Trail</td><td>Nysa</td></tr>
+          <tr class="muted"><td data-en="Soon">Yakında</td><td data-en="Büyükada Half Marathon">Büyükada Yarı Maratonu</td><td>Büyükada</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <ul class="tiles wide">
+      <li><div class="ph"><img src="img/r1.jpg" alt="Koşu sonrası güneş gözlükleriyle gülümseyen Kavaklıdere Runners üyeleri" loading="lazy"></div><div class="cap">Kavaklıdere Runners<span class="muted">&nbsp;</span></div></li>
+  </ul>
+
+  <section class="block" id="ev-sahipleri">
+    <h2 data-en="Our Hosts">Ev Sahiplerimiz</h2>
+    <div class="c">
+      <table>
+        <thead><tr><th data-en="Date">Tarih</th><th data-en="Host">Ev sahibi</th><th data-en="Run">Koşu</th></tr></thead>
+        <tbody>
+          <tr><td>22.11.2026</td><td>Last Penny Büklüm</td><td>Run to Büklüm</td></tr>
+          <tr><td>05.11.2026</td><td>Devrez Esat</td><td data-en="Neighbourhood run, 6 km">Mahalle koşusu, 6 km</td></tr>
+          <tr><td>25.10.2026</td><td>V24 Coffee Club</td><td data-en="Breast cancer awareness run">Meme kanseri farkındalık koşusu</td></tr>
+          <tr><td>18.10.2026</td><td>Mirket Coffee</td><td data-en="Autumn run, 10 km">Sonbahar koşusu, 10 km</td></tr>
+          <tr><td>11.10.2026</td><td>Lithops Botanik</td><td>10 km</td></tr>
+          <tr><td>03.10.2026</td><td>Simple Co Tunalı</td><td data-en="KR Endurance run">KR Endurance koşusu</td></tr>
+          <tr><td data-en="Aug–Oct 2026">Ağu–Eki 2026</td><td>Fanus Komünite</td><td data-en="Thursday runs, 6–8 km">Perşembe koşuları, 6–8 km</td></tr>
+          <tr><td>27.09.2026</td><td>11 Coffee & Work House</td><td>10 km</td></tr>
+          <tr class="more"><td>20.09.2026</td><td>Curve House</td><td>10 km</td></tr>
+          <tr class="more"><td>13.09.2026</td><td>Esat Hal Kakule</td><td>10 km</td></tr>
+          <tr class="more"><td>06.09.2026</td><td>CaffeNux</td><td>10 km</td></tr>
+          <tr class="more"><td>30.08.2026</td><td>Paper Beşevler</td><td data-en="30 August Victory Day Run, 8 km">30 Ağustos Zafer Bayramı Koşusu, 8 km</td></tr>
+          <tr class="more"><td>23.08.2026</td><td>V Coffee</td><td>V Coffee → Tandoğan</td></tr>
+          <tr class="more"><td>30.07.2026</td><td>Vast Coffee Sandwich</td><td>6 km</td></tr>
+          <tr class="more"><td>26.07.2026</td><td>Seri Garden</td><td>10 km</td></tr>
+          <tr class="more"><td>23.07.2026</td><td>Kült Teras</td><td>10 km</td></tr>
+          <tr class="more"><td>28.06.2026</td><td>Simple Co</td><td>Büklüm → Ulus, 10 km</td></tr>
+          <tr class="more"><td>21.06.2026</td><td>Ring Music Studio & Living</td><td>Cinnah → Yücetepe, 10 km</td></tr>
+          <tr class="more"><td>14.06.2026</td><td>Kült Teras</td><td>Kült Teras → Gençlik Parkı, 10 km</td></tr>
+          <tr class="more"><td>11.06.2026</td><td>Kült Teras</td><td>5K · 10K</td></tr>
+          <tr class="more"><td>07.06.2026</td><td>Wonk</td><td>Seğmenler → Wonk</td></tr>
+          <tr class="more"><td>31.05.2026</td><td>Inside Coffee House</td><td>5K · 10K</td></tr>
+          <tr class="more"><td>24.05.2026</td><td>Kennedy 41</td><td>5K · 10K</td></tr>
+          <tr class="more"><td>19.04.2026</td><td>Sportinn</td><td>Kavaklıdere Runners × Sportinn</td></tr>
+        </tbody>
+      </table>
+      <button type="button" class="showmore" data-more data-en="Show all">Tümünü göster</button>
+    </div>
+  </section>
+  <ul class="tiles" style="--cols:3">
+      <li><div class="ph"><img src="img/lp2.jpg" alt="Last Penny Büklüm önünde koşu öncesi esneyen üyeler" loading="lazy"></div><div class="cap">Last Penny Büklüm<span class="muted" data-en="22 November 2026">22 Kasım 2026</span></div></li>
+      <li><div class="ph"><img src="img/h2.jpg" alt="V24 Coffee Club önünde pembe kurdeleli üye, meme kanseri farkındalık koşusu" loading="lazy"></div><div class="cap">V24 Coffee Club<span class="muted" data-en="25 October 2026">25 Ekim 2026</span></div></li>
+      <li><div class="ph"><img src="img/h4.jpg" alt="Kült Teras'ta koşu öncesi esneme yapan üyeler" loading="lazy"></div><div class="cap">Kült Teras<span class="muted" data-en="14 June 2026">14 Haziran 2026</span></div></li>
+  </ul>
+  <ul class="tiles wide" >
+      <li><div class="ph"><img src="img/lp1.jpg" alt="Last Penny Büklüm'de koşu sonrası gülüşen Kavaklıdere Runners üyeleri" loading="lazy"></div><div class="cap">Last Penny Büklüm<span class="muted" data-en="22 November 2026">22 Kasım 2026</span></div></li>
+  </ul>
+
+  <section class="block" id="collab">
+    <h2>Collab</h2>
+    <div class="c">
+      <table>
+        <thead><tr><th data-en="Date">Tarih</th><th data-en="Club">Kulüp</th><th data-en="Run">Koşu</th></tr></thead>
+        <tbody>
+          <tr><td>08.11.2026</td><td>Clan Running</td><td data-en="KR × CLAN joint run">KR × CLAN ortak koşu</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <div class="subh"><span>Clan Running</span></div>
+  <ul class="tiles nocap">
+      <li><div class="ph"><img src="img/c1.jpg" alt="Kavaklıdere Runners tişörtleriyle üyeler" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/c2.jpg" alt="Koşu sonrası kafede gülüşen iki kulüp" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/c3.jpg" alt="Güneşli caddede birlikte koşan iki kulüp" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/c4.jpg" alt="Binaların önünde ortak ısınma" loading="lazy"></div></li>
+  </ul>
+  <section class="block" id="endurance">
+    <h2>KR Endurance</h2>
+    <div class="c">
+      <p class="statement" data-en="For those who run beyond the half marathon.">Yarı maratonun ötesini koşanlar.</p>
+      <p data-en="From one end of the city to the other. Long runs and ultra preparation.">Şehrin bir ucundan öbür ucuna. Uzun koşular ve ultra hazırlıkları.</p>
+    </div>
+  </section>
+  <div class="subh"><span>IF Sokak</span><span class="muted">17.10.2026</span></div>
+  <ul class="tiles nocap">
+      <li><div class="ph"><img src="img/e1.jpg" alt="IF Sokak koşusunda sonbahar ağaçları önünde koşan grup" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/e2.jpg" alt="IF Sokak koşusu sonrası metro peronunda koşucular" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/e3.jpg" alt="IF Sokak koşusunda yağmurda ısınan grup" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/e4.jpg" alt="IF Sokak koşusunda yağmurlu yolda iki koşucu" loading="lazy"></div></li>
+  </ul>
+  <div class="subh"><span>Simple Co Tunalı</span><span class="muted">03.10.2026</span></div>
+  <ul class="tiles nocap">
+      <li><div class="ph"><img src="img/s1.jpg" alt="Eskişehir, Ayrancı, Dikmen tabelası altında koşan KR Endurance grubu" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/s5.jpg" alt="Anıt Caddesi'nde koşan KR Endurance grubu" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/s2.jpg" alt="Koşu molasında güneşli caddede grup" loading="lazy"></div></li>
+      <li><div class="ph"><img src="img/s3.jpg" alt="Simple Co Tunalı'da grubu karşılayan şef" loading="lazy"></div></li></ul>
+
+
+
+  <section class="block journal" id="ozet">
+    <h2 data-en="Monthly Recap">Aylık Özet</h2>
+    <div class="c">
+      <details open><summary data-en="November 2026">Kasım 2026</summary>
+        <p class="lead" data-en="The month opened with the Istanbul Marathon. A neighbourhood run with Devrez Esat, our first collab with Clan Running, Cursa Bombers and HYROX in Barcelona, and medals from OYAK.">Ay, İstanbul Maratonu ile başladı. Devrez Esat'la mahalle koşusu, Clan Running ile ilk collab, Barselona'da Cursa Bombers ve HYROX, OYAK'tan da madalyalarla döndük.</p>
+        <table><tbody>
+          <tr><td>01.11</td><td data-en="Istanbul Marathon">İstanbul Maratonu</td></tr>
+          <tr><td>05.11</td><td data-en="Neighbourhood run with Devrez Esat">Devrez Esat ile mahalle koşusu</td></tr>
+          <tr><td>08.11</td><td data-en="KR × Clan Running collab run">KR × Clan Running collab koşusu</td></tr>
+          <tr><td>08.11</td><td>Cursa Bombers Barcelona</td></tr>
+          <tr><td>12.11</td><td data-en="Anıttepe Intervals">Anıttepe İntervali</td></tr>
+          <tr><td>15.11</td><td>OYAK</td></tr>
+          <tr><td>19.11</td><td data-en="Anıttepe Intervals">Anıttepe İntervali</td></tr>
+          <tr><td>22.11</td><td data-en="Run to Büklüm with Last Penny Büklüm">Last Penny Büklüm ile Run to Büklüm</td></tr>
+          <tr><td>11.2026</td><td>HYROX Barcelona</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="October 2026">Ekim 2026</summary>
+        <p class="lead" data-en="A month full of hosts. KR Endurance ran at IF Sokak, and Berke Sönmez made the podium at METU Run.">Ev sahiplerimizle dolu bir ay. KR Endurance IF Sokak'ta koştu, METU Run'da Berke Sönmez kürsüye çıktı.</p>
+        <table><tbody>
+          <tr><td>01.10</td><td>Fanus Komünite</td></tr>
+          <tr><td>03.10</td><td data-en="KR Endurance run with Simple Co Tunalı">Simple Co Tunalı ile KR Endurance koşusu</td></tr>
+          <tr><td>11.10</td><td>Lithops Botanik</td></tr>
+          <tr><td>17.10</td><td>IF Sokak, KR Endurance</td></tr>
+          <tr><td>18.10</td><td data-en="Autumn run with Mirket Coffee">Mirket Coffee ile sonbahar koşusu</td></tr>
+          <tr><td>25.10</td><td data-en="Breast cancer awareness run with V24 Coffee Club">V24 Coffee Club ile meme kanseri farkındalık koşusu</td></tr>
+          <tr><td>31.10</td><td>METU Run</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="September 2026">Eylül 2026</summary>
+        <table><tbody>
+          <tr><td>27.09</td><td>11 Coffee & Work House, 10 km</td></tr>
+          <tr><td>24.09</td><td>Fanus Komünite</td></tr>
+          <tr><td>20.09</td><td>Curve House, 10 km</td></tr>
+          <tr><td>17.09</td><td>Fanus Komünite</td></tr>
+          <tr><td>13.09</td><td>Esat Hal Kakule, 10 km</td></tr>
+          <tr><td>10.09</td><td>Fanus Komünite</td></tr>
+          <tr><td>06.09</td><td>CaffeNux, 10 km</td></tr>
+          <tr><td>03.09</td><td>Fanus Komünite</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="August 2026">Ağustos 2026</summary>
+        <table><tbody>
+          <tr><td>30.08</td><td data-en="30 August Victory Day Run, Paper Beşevler">30 Ağustos Zafer Bayramı Koşusu, Paper Beşevler</td></tr>
+          <tr><td>27.08</td><td>Fanus Komünite</td></tr>
+          <tr><td>23.08</td><td>V Coffee → Tandoğan</td></tr>
+          <tr><td>20.08</td><td>Fanus Komünite</td></tr>
+          <tr><td>16.08</td><td data-en="Eskişehir International Half Marathon">Uluslararası Eskişehir Yarı Maratonu</td></tr>
+          <tr><td>13.08</td><td>Fanus</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="July 2026">Temmuz 2026</summary>
+        <table><tbody>
+          <tr><td>30.07</td><td>Vast Coffee Sandwich, 6 km</td></tr>
+          <tr><td>26.07</td><td>Seri Garden, 10 km</td></tr>
+          <tr><td>23.07</td><td>Kült Teras, 10 km</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="June 2026">Haziran 2026</summary>
+        <table><tbody>
+          <tr><td>28.06</td><td>Büklüm → Ulus, Simple Co</td></tr>
+          <tr><td>21.06</td><td>Cinnah → Yücetepe</td></tr>
+          <tr><td>14.06</td><td>Kült Teras → Gençlik Parkı</td></tr>
+          <tr><td>11.06</td><td>Kült Teras 5K · 10K</td></tr>
+          <tr><td>07.06</td><td>Seğmenler → Wonk</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="May 2026">Mayıs 2026</summary>
+        <table><tbody>
+          <tr><td>31.05</td><td>Inside Coffee House 5K · 10K</td></tr>
+          <tr><td>24.05</td><td>Kennedy 41 5K · 10K</td></tr>
+          <tr><td>19.05</td><td data-en="19 May Youth Run, Beşevler">19 Mayıs Gençlik Koşusu, Beşevler</td></tr>
+          <tr><td>17.05</td><td>Kolej, Kızılay 5K · 10K</td></tr>
+          <tr><td>07.05</td><td data-en="Anıttepe Evening Run">Anıttepe Akşam Koşusu</td></tr>
+          <tr><td>03.05</td><td>Kuzgun Caddesi 5K · 10K</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="April 2026">Nisan 2026</summary>
+        <table><tbody>
+          <tr><td>26.04</td><td>Atatürk Bulvarı 5K · 10K</td></tr>
+          <tr><td>19.04</td><td>Kavaklıdere Runners × Sportinn</td></tr>
+          <tr><td>12.04</td><td>Güniz → Kurtuluş Parkı</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="March 2026">Mart 2026</summary>
+        <table><tbody>
+          <tr><td>22.03</td><td>Mesnevi → Sıhhiye, 10 km</td></tr>
+          <tr><td>08.03</td><td>Güniz → Sıhhiye</td></tr>
+          <tr><td>01.03</td><td>Kennedy → Tandoğan</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="February 2026">Şubat 2026</summary>
+        <table><tbody>
+          <tr><td>22.02</td><td>Botanik → Çankaya</td></tr>
+          <tr><td>08.02</td><td>Büklüm → Bülbülderesi</td></tr>
+          <tr><td>01.02</td><td>Cinnah → Kuğulu · Meclis</td></tr>
+        </tbody></table>
+      </details>
+      <details><summary data-en="January 2026">Ocak 2026</summary>
+        <table><tbody>
+          <tr><td>25.01</td><td>Kuzgun → Kuğulu · Kurtuluş</td></tr>
+          <tr><td>18.01</td><td>Cozy → Kuğulu</td></tr>
+          <tr><td>11.01</td><td>Cosmo → Tunalı</td></tr>
+          <tr><td>04.01</td><td data-en="3345 → Tunus. Our first run.">3345 → Tunus. İlk koşumuz.</td></tr>
+        </tbody></table>
+      </details>
+    </div>
+  </section>
+
+  <section id="instagram" style="padding-top:96px">
+    <div class="ighead"><h2>Instagram</h2><a href="https://www.instagram.com/kavaklidererunners/" target="_blank" rel="noopener">@kavaklidererunners</a></div>
+    <ul class="ig"><li><a href="https://www.instagram.com/kavaklidererunners/" target="_blank" rel="noopener" aria-label="Instagram'da gör"><img src="img/ig1.jpg" alt="" loading="lazy"></a></li><li><a href="https://www.instagram.com/kavaklidererunners/" target="_blank" rel="noopener" aria-label="Instagram'da gör"><img src="img/ig2.jpg" alt="" loading="lazy"></a></li><li><a href="https://www.instagram.com/kavaklidererunners/" target="_blank" rel="noopener" aria-label="Instagram'da gör"><img src="img/ig3.jpg" alt="" loading="lazy"></a></li><li><a href="https://www.instagram.com/kavaklidererunners/" target="_blank" rel="noopener" aria-label="Instagram'da gör"><img src="img/ig4.jpg" alt="" loading="lazy"></a></li><li><a href="https://www.instagram.com/kavaklidererunners/" target="_blank" rel="noopener" aria-label="Instagram'da gör"><img src="img/ig5.jpg" alt="" loading="lazy"></a></li><li><a href="https://www.instagram.com/kavaklidererunners/" target="_blank" rel="noopener" aria-label="Instagram'da gör"><img src="img/ig6.jpg" alt="" loading="lazy"></a></li></ul>
+  </section>
+
+  <section class="block" id="sss">
+    <h2 data-en="FAQ">SSS</h2>
+    <div class="c">
+      <details><summary data-en="How do I join?">Nasıl katılırım?</summary><p data-en="Send a join request to the Kavaklıdere Runners group on Strava. Our team reviews it and adds you.">Strava'daki Kavaklıdere Runners grubuna katılma isteği gönder. Ekibimiz isteğini değerlendirip seni gruba ekler.</p></details>
+      <details><summary data-en="Are there any requirements?">Katılım şartı var mı?</summary><p data-en="We ask that you've run at least one 5K. People coming from other sports are welcome too.">En az bir 5K koşmuş olmanı bekliyoruz. Farklı spor dallarından gelen herkese de kapımız açık.</p></details>
+      <details><summary data-en="Is it for beginners?">Yeni başlayanlar için uygun mu?</summary><p data-en="We're planning seasonal beginner groups. Announcements on Instagram and Strava.">Yeni başlayanlar için dönemsel başlangıç grupları planlıyoruz. Duyurular Instagram ve Strava'da.</p></details>
+      <details><summary data-en="Do you run on other days?">Başka günler de koşuyor musunuz?</summary><p data-en="We also do special runs, half marathons, interval sessions and long runs between partner cafés. All announced on Strava.">Özel koşular, yarı maratonlar, interval antrenmanları ve partner kafeler arasında uzun koşular da yapıyoruz. Hepsi Strava'da duyurulur.</p></details>
+      <details><summary data-en="Does it cost anything?">Ücretli mi?</summary><p data-en="No, our runs are completely free.">Hayır, koşularımız tamamen ücretsiz.</p></details>
+      <details><summary data-en="It's my first time and I'm nervous.">İlk kez geleceğim, çekiniyorum.</summary><p data-en="We reach out to first-timers beforehand so you feel at ease.">İlk kez gelenlerle önceden iletişime geçiyoruz, rahat hissetmen için.</p></details>
+    </div>
+  </section>
+
+  <section class="block" id="katil">
+    <h2 data-en="Join Us">Bize Katıl</h2>
+    <div class="c"><p class="statement" data-en="Send a join request to the Kavaklıdere Runners group on Strava.">Strava'da Kavaklıdere Runners grubuna katılma isteği gönder.</p><p><a href="https://www.strava.com/clubs/1865531" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px" data-en="Go to our Strava club →">Strava kulübüne git →</a></p></div>
+  </section>
+
+  <section class="block" id="yakinda">
+    <h2 data-en="Coming Soon">Çok Yakında</h2>
+    <div class="c">
+      <table><tbody>
+        <tr><td data-en="Membership">Üyelik</td><td class="muted" style="text-align:right" data-en="Soon">Yakında</td></tr>
+        <tr><td data-en="Event registration">Etkinlik kaydı</td><td class="muted" style="text-align:right" data-en="Soon">Yakında</td></tr>
+        <tr><td data-en="Leaderboard">Liderlik tablosu</td><td class="muted" style="text-align:right" data-en="Soon">Yakında</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+</div>
+
+<div data-view="shop" id="shop">
+  <div class="filters">
+    <div class="l">
+      <button type="button" data-f="all" aria-pressed="true" data-en="All">Tümü</button>
+      <button type="button" data-f="tees" aria-pressed="false" data-en="Tees">Tişörtler</button>
+      <button type="button" data-f="soon" aria-pressed="false" data-en="Soon">Yakında</button>
+    </div>
+  </div>
+  <ul class="tiles" style="margin-top:0"><li class="card" data-cat="tees"><a href="#urun-kr-tisort"><div class="ph"><img src="img/p10.jpg" alt="Sırtında Kavaklıdere Runners baskısı olan siyah tişört" loading="lazy"><span class=tag data-en="Sold out">Tükendi</span></div><div class="meta"><span>Origin Tee</span><span>950 TL</span></div><div class="sub" data-en="Black · White">Siyah · Beyaz</div></a></li><li class="card" data-cat="tees"><a href="#urun-istanbul-maratonu-tisort"><div class="ph"><img src="img/p9.jpg" alt="Sırtında pembe Kavaklıdere Runners baskısı olan siyah tişört" loading="lazy"></div><div class="meta"><span>Intercontinental Tee</span><span>950 TL</span></div><div class="sub" data-en="Black">Siyah</div></a></li><li class="card" data-cat="soon"><a href="#urun-kr-long-sleeve"><div class="ph"><img src="img/p7.jpg" alt="Sırtında Kavaklıdere Runners baskısı olan uzun kollu, bulanık ön gösterim" loading="lazy"><span class=tag data-en="Soon">Yakında</span></div><div class="meta"><span>Night Shift Long Sleeve</span><span></span></div><div class="sub" data-en="Soon">Yakında</div></a></li><li class="card" data-cat="soon"><a href="#urun-kr-tayt"><div class="ph"><span class="soon" data-en="Soon">Yakında</span></div><div class="meta"><span>Tunalı Tights</span><span></span></div><div class="sub" data-en="Soon">Yakında</div></a></li></ul>
+</div>
+<div data-view="urun-kr-tisort"><div class="pdp"><div class="gal"><div class="ph"><img src="img/p10.jpg" alt="Sırtında Kavaklıdere Runners baskısı olan siyah tişört" loading="lazy"></div><div class="ph"><img src="img/p11.jpg" alt="Sırtında Kavaklıdere Runners baskısı olan siyah tişört" loading="lazy"></div><div class="ph"><img src="img/p2.jpg" alt="Sırtında Kavaklıdere Runners baskısı olan siyah tişört" loading="lazy"></div></div><div class="info"><a href="#shop" class="back">← Shop</a><h1>Origin Tee</h1><div class="meta2"><span data-en="Black · White">Siyah · Beyaz</span><span>950 TL</span></div><button type="button" class="buy" disabled data-en="Sold out">Tükendi</button><a class="notify" href="https://ig.me/m/kavaklidererunners" target="_blank" rel="noopener" data-en="Notify me">Gelince haber ver</a><p class="muted note" data-en="Message us on Instagram and you'll be the first to know.">Instagram'dan bize yaz, çıktığında ilk sana haber verelim.</p><p class="desc" data-en="Our first product. A plain running tee with the Kavaklıdere Runners print on the back, in black and white.">İlk ürünümüz. Sırtında Kavaklıdere Runners baskısı olan düz koşu tişörtü, siyah ve beyaz renkte.</p><ul class="det"><li data-en="Colour: black, white">Renk: siyah, beyaz</li><li data-en="Back print">Sırt baskısı</li><li data-en="For running and everyday wear">Koşu ve günlük kullanım için</li></ul><div class="acc"><details><summary data-en="Size guide">Beden tablosu</summary><table class="st"><thead><tr><th data-en="Size">Beden</th><th data-en="Chest (cm)">Göğüs (cm)</th><th data-en="Length (cm)">Boy (cm)</th></tr></thead><tbody><tr><td>XS</td><td>46</td><td>66</td></tr><tr><td>S</td><td>49</td><td>68</td></tr><tr><td>M</td><td>52</td><td>70</td></tr><tr><td>L</td><td>55</td><td>72</td></tr><tr><td>XL</td><td>58</td><td>74</td></tr></tbody></table><p class="muted" data-en="Approximate measurements, taken flat. Final chart coming soon.">Yaklaşık ölçüler, ürün düz zeminde ölçülmüştür. Kesin tablo yakında.</p></details><details><summary data-en="Fabric">Kumaş</summary><p data-en="100% cotton, 180 g/m². Soft, substantial hand-feel and a relaxed fit.">%100 pamuk, 180 g/m². Yumuşak, dolgun dokulu ve rahat kesim.</p></details></div></div></div></div><div data-view="urun-istanbul-maratonu-tisort"><div class="pdp"><div class="gal"><div class="ph"><img src="img/p9.jpg" alt="Sırtında pembe Kavaklıdere Runners baskısı olan siyah tişört" loading="lazy"></div><div class="ph"><img src="img/p11.jpg" alt="Sırtında pembe Kavaklıdere Runners baskısı olan siyah tişört" loading="lazy"></div><div class="ph"><img src="img/p8.jpg" alt="Sırtında pembe Kavaklıdere Runners baskısı olan siyah tişört" loading="lazy"></div></div><div class="info"><a href="#shop" class="back">← Shop</a><h1>Intercontinental Tee</h1><div class="meta2"><span data-en="Black">Siyah</span><span>950 TL</span></div><div class="sizes" role="group" aria-label="Beden"><button type="button" aria-pressed="false">XS</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div><button type="button" class="buy" data-buy data-en="Add to bag">Sepete ekle</button><p class="muted note" hidden data-en="Online sales coming very soon. For now, message us on Instagram.">Online satış çok yakında. Şimdilik Instagram'dan bize yazabilirsin.</p><p class="desc" data-en="A special tee we made for the Istanbul Marathon. Two continents, one run.">İstanbul Maratonu için çıkardığımız özel tişört. İki kıta, tek koşu.</p><ul class="det"><li data-en="Colour: black">Renk: siyah</li><li data-en="Back print">Sırt baskısı</li><li data-en="Made for the Istanbul Marathon">İstanbul Maratonu'na özel</li></ul><div class="acc"><details><summary data-en="Size guide">Beden tablosu</summary><table class="st"><thead><tr><th data-en="Size">Beden</th><th data-en="Chest (cm)">Göğüs (cm)</th><th data-en="Length (cm)">Boy (cm)</th></tr></thead><tbody><tr><td>XS</td><td>46</td><td>66</td></tr><tr><td>S</td><td>49</td><td>68</td></tr><tr><td>M</td><td>52</td><td>70</td></tr><tr><td>L</td><td>55</td><td>72</td></tr><tr><td>XL</td><td>58</td><td>74</td></tr></tbody></table><p class="muted" data-en="Approximate measurements, taken flat. Final chart coming soon.">Yaklaşık ölçüler, ürün düz zeminde ölçülmüştür. Kesin tablo yakında.</p></details><details><summary data-en="Fabric">Kumaş</summary><p data-en="100% polyester, 130 g/m² mesh. Light, breathable and quick-drying.">%100 polyester, 130 g/m² delikli (mesh) kumaş. Hafif, nefes alan ve çabuk kuruyan.</p></details></div></div></div></div><div data-view="urun-kr-long-sleeve"><div class="pdp"><div class="gal"><div class="ph"><img src="img/p7.jpg" alt="Sırtında Kavaklıdere Runners baskısı olan uzun kollu, bulanık ön gösterim" loading="lazy"></div></div><div class="info"><a href="#shop" class="back">← Shop</a><h1>Night Shift Long Sleeve</h1><div class="meta2"><span data-en="Soon">Yakında</span><span></span></div><button type="button" class="buy" disabled data-en="Soon">Yakında</button><a class="notify" href="https://ig.me/m/kavaklidererunners" target="_blank" rel="noopener" data-en="Notify me">Gelince haber ver</a><p class="muted note" data-en="Message us on Instagram and you'll be the first to know.">Instagram'dan bize yaz, çıktığında ilk sana haber verelim.</p><p class="desc" data-en="A long sleeve for our Thursday night runs, made for everyday wear too. Coming very soon.">Perşembe akşamı koşuları için uzun kollu tişört. Günlük kullanıma da uygun. Çok yakında.</p><ul class="det"><li data-en="Long sleeve">Uzun kollu</li><li data-en="For running and everyday wear">Koşu ve günlük kullanım için</li></ul><div class="acc"><details><summary data-en="Size guide">Beden tablosu</summary><table class="st"><thead><tr><th data-en="Size">Beden</th><th data-en="Chest (cm)">Göğüs (cm)</th><th data-en="Length (cm)">Boy (cm)</th></tr></thead><tbody><tr><td>XS</td><td>46</td><td>66</td></tr><tr><td>S</td><td>49</td><td>68</td></tr><tr><td>M</td><td>52</td><td>70</td></tr><tr><td>L</td><td>55</td><td>72</td></tr><tr><td>XL</td><td>58</td><td>74</td></tr></tbody></table><p class="muted" data-en="Approximate measurements, taken flat. Final chart coming soon.">Yaklaşık ölçüler, ürün düz zeminde ölçülmüştür. Kesin tablo yakında.</p></details><details><summary data-en="Fabric">Kumaş</summary><p data-en="90% polyester, 10% elastane, 145 g/m². A light, stretchy running fabric.">%90 polyester, %10 elastan, 145 g/m². Hafif ve esnek bir koşu kumaşı.</p></details></div></div></div></div><div data-view="urun-kr-tayt"><div class="pdp"><div class="gal"><div class="ph"><span class="soon" data-en="Soon">Yakında</span></div></div><div class="info"><a href="#shop" class="back">← Shop</a><h1>Tunalı Tights</h1><div class="meta2"><span data-en="Soon">Yakında</span><span></span></div><button type="button" class="buy" disabled data-en="Soon">Yakında</button><a class="notify" href="https://ig.me/m/kavaklidererunners" target="_blank" rel="noopener" data-en="Notify me">Gelince haber ver</a><p class="muted note" data-en="Message us on Instagram and you'll be the first to know.">Instagram'dan bize yaz, çıktığında ilk sana haber verelim.</p><p class="desc" data-en="Running tights named after the street in our neighbourhood. Coming very soon.">Adını mahallemizin caddesinden alan koşu taytımız. Çok yakında.</p><ul class="det"><li data-en="Running tights">Koşu taytı</li></ul><div class="acc"><details><summary data-en="Size guide">Beden tablosu</summary><p data-en="Size guide coming soon.">Beden tablosu yakında eklenecek.</p></details><details><summary data-en="Fabric">Kumaş</summary><p data-en="78% polyamide, 22% elastane, 220 g/m². Supportive, stretchy and matte.">%78 polyamid, %22 elastan, 220 g/m². Sıkı tutan, esnek ve mat yüzeyli.</p></details></div></div></div></div>
+<div data-view="kurucular"><div class="fpage"><a href="#ekip" class="back fback" data-en="← Team">← Ekip</a><div class="ph fimg"><img src="img/t1w.jpg" alt="Kavaklıdere Runners kurucuları Mehmet ve Arzu"></div><div class="fgrid"><div class="fcol"><h3>Mehmet</h3><div class="muted">Founder</div><p data-en="While I was trying to adapt to working life and adulthood, running found me — or I found it, I can't tell. Whenever I wanted to get away from people, or sometimes from myself, I always found myself running.">İş hayatına ve yetişkinliğe adapte olmaya çalışırken koşu beni buldu ya da ben onu buldum, bilemiyorum. İnsanlardan kaçmak istediğimde, bazen de kendimden uzaklaşmaya çalıştığımda hep koşarken buldum kendimi.</p><p data-en="Before that I ran around the neighbourhood entirely on my own. I hadn't even noticed I was in good shape. Over time I started wondering whether I could take this adventure to marathons, and the half-marathon journey that began with Runkara in 2023 brought me here. Now I'm preparing for the 2026 Runtalya Marathon.">Öncesinde mahallede tamamen kendi halimde koşuyordum. Kondisyonumun iyi olduğunu bile fark etmemiştim. Zamanla bu macerayı maratonlara taşıyabilir miyim düşüncesi doğdu içime ve 2023 Runkara ile başlayan yarı maraton serüvenim bugünlere geldi. Şimdi ise 2026 Runtalya maratonu için hazırlıklar yapıyorum.</p><p data-en="During my training in the neighbourhood I saw others running the same streets. That's exactly when these questions came to me: “Why am I doing this alone? With so many people running in this neighbourhood, why aren't we running together?”">Mahallede yaptığım idmanlar sırasında aynı caddelerde başkalarının da koştuğunu gördüm. İşte tam o anda aklıma bu sorular geldi. “Neden bunu tek başıma yapıyorum, bu mahallede bu kadar koşan insan varken neden birlikte koşmuyoruz?”</p><p data-en="The Kavaklıdere Runners story began with exactly those questions. Today, thanks to my friends and neighbours, we're on our way to becoming one big family. We now run together on the streets I used to run alone.">Kavaklıdere Runners hikayesi tam olarak bu sorularla başladı. Bugün ise arkadaşlarımın, mahallelinin sayesinde kocaman bir aile olma yolunda ilerliyoruz. Daha öncesinde tek başıma koştuğum caddelerde beraber koşuyoruz.</p></div><div class="fcol"><h3>Arzu</h3><div class="muted">Co-founder</div><p data-en="My running story — the one I swore I couldn't do — began in 2016. For someone like me with no sporting background, it could have been a short-lived experiment.">2016 yılında başladı koşamam dediğim koşu maceram. Benim gibi spor geçmişi olmayan biri için uzun ömürlü olmaz denilen bir deneme olabilirdi.</p><p data-en="Now I look and it's been 10 years. Countless races, road and trail routes, training sessions and all kinds of injuries. What never changes is the new goals you set to beat yourself. Come on Arzu: 5, 10, 15, then half marathons… and of course the ones that didn't happen, like running a 42k marathon at 42.">Bakıyorum 10 sene olmuş. Sayısız yarış, yol ve trail rotası, antrenman ve türlü türlü sakatlık. Değişmeyen şey kendini geçmek için kendine koyduğun yeni hedefler. Hadi Arzu 5, 10, 15 derken yarı maratonlar… tabi bir de gerçekleşmeyenler var; 42 yaşımda 42k maraton koşmak gibi.</p><p data-en="Running teaches you not only what it means to reach a goal, but also what it means not to.">Koşmak size sadece bir hedefe ulaşmanın değil, ulaşamamanın da ne demek olduğunu öğretiyor.</p><p data-en="Now we're together in Kavaklıdere. To push past ourselves — and, when we can't, to enjoy running together and being together.">Şimdi Kavaklıdere’de birlikteyiz. Kendimizi aşmak ve bazen kendimizi aşamadığımızda birlikte koşmanın ve birlikte olmanın tadına varmak için.</p></div></div></div></div><div data-view="berke"><div class="fpage"><a href="#ekip" class="back fback" data-en="← Team">← Ekip</a><div class="ph fimg "><img src="img/t2w.jpg" alt="Berke kameraya çok yakından, gözleri kocaman gülümsüyor"></div><div class="fgrid one"><div class="fcol"><h3>Berke</h3><div class="muted">Long pacer</div><p data-en="Akyurt’s one and only runner. Runs 150K in the morning, flies at noon, bounces in the evening, and at night says “today was an easy day.”">Akyurt’un kendine münhasır koşucusu. Sabah 150K koşar, öğlen uçar, akşam zıplar; gece de “bugün hafif bir gündü” der.</p><p data-en="The group’s long pacer. When he says “just one more 5K,” don’t believe him — that 5K is never a 5K.">Grubun long pacer’ı. “Hadi bir 5K daha” dediğinde inanmayın, o 5K hiçbir zaman 5K değildir.</p><p data-en="His shoes get tired trying to keep up with him. His hair is a separate aerodynamics research project.">Ayakkabıları ona yetişmeye çalışırken yorulur. Saçları ise rüzgâra karşı ayrı bir aerodinamik araştırma konusudur.</p><p data-en="Don’t try to catch him. When the run is over he’ll already be at the café, waiting for you over his second coffee.">Onu yakalamaya çalışmayın. Koşu bittiğinde zaten kafede, ikinci kahvesinde sizi bekliyor olacak.</p></div></div></div></div><div data-view="esra"><div class="fpage"><a href="#ekip" class="back fback" data-en="← Team">← Ekip</a><div class="ph fimg"><img src="img/t3w.jpg" alt="5K pacer Esra gülümsüyor"></div><div class="fgrid one"><div class="fcol"><h3>Esra</h3><div class="muted">5K pacer</div><p data-en="The group’s 5K pacer and its warmest smile. She runs beside first-timers and sets the pace by heart, so no one gets left behind.">Grubun 5K pacer’ı ve en sıcak gülümsemesi. İlk kez gelenlerin yanında koşar, kimse geride kalmasın diye tempoyu kalbine göre ayarlar.</p><p data-en="The colourful clips in her hair add a little joy to every run — that’s how you always spot her in the crowd.">Saçındaki rengârenk tokalar her koşuya ayrı bir neşe katar; kalabalığın içinde onu hep oradan bulursunuz.</p><p data-en="She never says “slow down”; she says “let’s go together.” When you finish your 5K, the first applause comes from her.">“Yavaşla” demez, “beraber gidelim” der. 5K’yı bitirdiğinizde ilk alkış ondan gelir.</p><p data-en="One of the people who make running the streets of Kavaklıdere a little more beautiful.">Kavaklıdere’nin sokaklarında koşmayı biraz daha güzel yapan insanlardan.</p></div></div></div></div>
+</main>
+
+<footer>
+  <div class="l"><a href="https://www.instagram.com/kavaklidererunners/" target="_blank" rel="noopener">Instagram</a><a href="https://www.strava.com/clubs/1865531" target="_blank" rel="noopener">Strava</a></div>
+  <span>© 2026 Kavaklıdere Runners</span>
+</footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top'), menu=document.getElementById('menu'), ob=document.getElementById('open-menu');
+  function setMenu(o){menu.classList.toggle('open',o);ob.setAttribute('aria-expanded',o);}
+  ob.addEventListener('click',function(){setMenu(true);});
+  document.getElementById('close-menu').addEventListener('click',function(){setMenu(false);});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A') setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') setMenu(false);});
+
+  var ids=['home','kosular','hakkimizda','ekip','yarislar','ev-sahipleri','collab','endurance','ozet','instagram','sss','katil'];
+  function solid(){ var shop=location.hash==='#shop'||location.hash.indexOf('#urun-')===0||['#kurucular','#berke','#esra'].indexOf(location.hash)>=0; var s=shop || window.scrollY>window.innerHeight-60; top.classList.toggle('solid', s); top.classList.toggle('over', !s); }
+  function route(){
+    var h=(location.hash||'#home').slice(1), view=h==='shop'?'shop':((h.indexOf('urun-')===0||h==='kurucular'||h==='berke'||h==='esra') && document.querySelector('[data-view="'+h+'"]'))?h:'home';
+    document.querySelectorAll('[data-view]').forEach(function(el){el.classList.toggle('show',el.dataset.view===view);});
+    var isShop=view==='shop'||view.indexOf('urun-')===0;
+    document.body.classList.toggle('v-shop',isShop);
+    document.querySelectorAll('[data-link="shop"]').forEach(function(a){a.classList.toggle('on',isShop);});
+    if(view==='home' && ids.indexOf(h)>0){var t=document.getElementById(h); if(t) window.scrollTo(0,t.getBoundingClientRect().top+window.scrollY-60);}
+    else window.scrollTo(0,0);
+    solid();
+  }
+  window.addEventListener('hashchange',route); window.addEventListener('scroll',solid,{passive:true}); route();
+
+  var tb=document.getElementById('theme');
+  function setTheme(d){
+    document.documentElement.classList.toggle('dark',d);
+    tb.setAttribute('aria-label', d?(lang==='en'?'Switch to light mode':'Açık moda geç'):(lang==='en'?'Switch to dark mode':'Koyu moda geç'));
+    try{localStorage.setItem('kr-theme',d?'dark':'light');}catch(e){}
+  }
+  tb.addEventListener('click',function(){setTheme(!document.documentElement.classList.contains('dark'));});
+  var lb=document.getElementById('lang'), lang='tr';
+  function setLang(l){
+    lang=l; document.documentElement.lang=l;
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      if(!el.dataset.tr) el.dataset.tr=el.firstChild.nodeValue;
+      el.firstChild.nodeValue = l==='en'?el.dataset.en:el.dataset.tr;
+    });
+    lb.textContent = l==='en'?'TR':'EN';
+    lb.setAttribute('aria-label', l==='en'?'Türkçeye geç':'Switch to English');
+    try{localStorage.setItem('kr-lang',l);}catch(e){}
+  }
+  lb.addEventListener('click',function(){setLang(lang==='en'?'tr':'en');});
+  try{ if(localStorage.getItem('kr-lang')==='en') setLang('en'); }catch(e){}
+  try{ setTheme(localStorage.getItem('kr-theme')==='dark'); }catch(e){ setTheme(false); }
+
+  document.querySelectorAll('.sizes').forEach(function(g){
+    g.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return;
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});});
+  });
+  document.querySelectorAll('[data-buy]').forEach(function(b){
+    b.addEventListener('click',function(){var n=b.nextElementSibling; if(n) n.hidden=false;});
+  });
+
+  document.querySelectorAll('[data-more]').forEach(function(b){
+    b.addEventListener('click',function(){var c=b.parentNode;var o=c.classList.toggle('open');
+      b.textContent=o?(lang==='en'?'Show less':'Daha az göster'):(lang==='en'?'Show all':'Tümünü göster');});
+  });
+
+  (function(){
+    var el=document.querySelector('[data-count]'); if(!el) return;
+    var end=+el.dataset.count, done=false;
+    function run(){ if(done) return; done=true;
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=end;return;}
+      var t0=null,dur=1800;
+      function f(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,4);
+        el.textContent=Math.round(end*e); if(k<1) requestAnimationFrame(f); }
+      el.textContent='0'; requestAnimationFrame(f);
+    }
+    if('IntersectionObserver' in window){
+      el.textContent='0';
+      var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){run();io.disconnect();}});},{threshold:.4});
+      io.observe(el);
+    }
+  })();
+
+  document.querySelectorAll('[data-f]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.dataset.f;
+      document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+      document.querySelectorAll('.card').forEach(function(c){c.hidden = f!=='all' && c.dataset.cat!==f;});
+    });
+  });
+})();
+</script>
+</body>
+</html>
